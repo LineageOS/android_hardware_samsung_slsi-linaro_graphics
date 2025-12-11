@@ -17,9 +17,15 @@
 #ifndef ANDROID_EXYNOS_HWC_MODULE_H_
 #define ANDROID_EXYNOS_HWC_MODULE_H_
 
+#include <unistd.h>
+
 #include "ExynosHWC.h"
 #include "DeconHeader.h"
 #include "ExynosHWCHelper.h"
+
+#ifndef DRM_DEVICE_PATH
+#define DRM_DEVICE_PATH "/dev/dri/card0"
+#endif
 
 #define VSYNC_DEV_PREFIX    "/sys/devices/platform/"
 #define DECON0_VSYNC_NODE  "19f00000.decon_0/vsync"
@@ -251,7 +257,7 @@ const exynos_mpp_t AVAILABLE_M2M_MPP_UNITS[] = {
      2. Process for preassigning M2MMPP resources should be called by inverse order of mDisplays' index.
      3. For the process about preassigning OTFMPP resources, display that do not use DPU like as virtual display
         should be alligned at the end. */
-const exynos_display_t AVAILABLE_DISPLAY_UNITS[] = {
+const exynos_display_t DISPLAY_UNITS_FB[] = {
     {HWC_DISPLAY_PRIMARY, 0, "PrimaryDisplay",      DECON0_FB_NODE, DECON0_VSYNC_NODE},
 #ifdef USES_DUAL_DISPLAY
     {HWC_DISPLAY_PRIMARY, 1, "PrimaryDisplay2",     DECON1_FB_NODE, DECON1_VSYNC_NODE},
@@ -261,7 +267,28 @@ const exynos_display_t AVAILABLE_DISPLAY_UNITS[] = {
     {HWC_DISPLAY_VIRTUAL, 0, "VirtualDisplay", DECON1_FB_NODE, {}},
 };
 
-#define DISPLAY_COUNT sizeof(AVAILABLE_DISPLAY_UNITS)/sizeof(exynos_display_t)
+const exynos_display_t DISPLAY_UNITS_DRM[] = {
+    {HWC_DISPLAY_PRIMARY,  0, "PrimaryDisplay",  "0", ""},
+    {HWC_DISPLAY_EXTERNAL, 0, "ExternalDisplay", "1", ""},
+    {HWC_DISPLAY_VIRTUAL,  0, "VirtualDisplay",  "2", ""},
+};
+
+static inline const exynos_display_t *getDisplayUnits()
+{
+	static const bool isDrm = (access(DRM_DEVICE_PATH, F_OK) == 0);
+
+	return isDrm ? DISPLAY_UNITS_DRM : DISPLAY_UNITS_FB;
+}
+
+static inline size_t displayUnitCount()
+{
+	return getDisplayUnits() == DISPLAY_UNITS_DRM ?
+		sizeof(DISPLAY_UNITS_DRM) / sizeof(exynos_display_t) :
+		sizeof(DISPLAY_UNITS_FB) / sizeof(exynos_display_t);
+}
+
+#define AVAILABLE_DISPLAY_UNITS getDisplayUnits()
+#define DISPLAY_COUNT		displayUnitCount()
 
 const uint32_t ATTRIBUTE_PRIORITY_LIST[] = {
     ATTRIBUTE_AFBC_NO_RESTRICTION,
