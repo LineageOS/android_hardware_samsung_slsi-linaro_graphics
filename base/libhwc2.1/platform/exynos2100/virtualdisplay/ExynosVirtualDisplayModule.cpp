@@ -19,6 +19,7 @@
 #include "ExynosVirtualDisplayModule.h"
 #include "ExynosDisplayFbInterfaceModule.h"
 #include "ExynosVirtualDisplayFbInterfaceModule.h"
+#include "ExynosDisplayDrmInterface.h"
 
 ExynosVirtualDisplayModule::ExynosVirtualDisplayModule(DisplayIdentifier node)
     :   ExynosVirtualDisplay(node)
@@ -36,10 +37,14 @@ ExynosVirtualDisplayModule::~ExynosVirtualDisplayModule ()
 }
 
 void ExynosVirtualDisplayModule::initDisplayInterface(
-        uint32_t __unused interfaceType,
+        uint32_t interfaceType,
         void* deviceData, size_t& deviceDataSize)
 {
-    mDisplayInterface = std::make_unique<ExynosVirtualDisplayFbInterfaceModule>();
+    if (interfaceType == INTERFACE_TYPE_DRM)
+        mDisplayInterface = std::make_unique<ExynosDisplayDrmInterface>();
+    else
+        mDisplayInterface = std::make_unique<ExynosVirtualDisplayFbInterfaceModule>();
+
     mDisplayInterface->init(mDisplayInfo.displayIdentifier,
             deviceData, deviceDataSize);
 }
