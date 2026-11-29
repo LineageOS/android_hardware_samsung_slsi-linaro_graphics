@@ -160,6 +160,24 @@
       "parentUuid": "9de96b23_51a11984",
       "revId": "538c21985fe79773f20a497f89e76249feb5274b",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ee8bd54_601403ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 38440
+      },
+      "writtenOn": "2026-11-29T12:44:25Z",
+      "side": 1,
+      "message": "I tried the directions suggested here and measured each one on the device (kernel 5.10, lineage-24.0):\n\n1. Kernel at 17 planes: it boots, but the camera preview is black.\n2. 4.4 headers for the in-tree Exynos libs: TARGET_LINUX_KERNEL_VERSION\u003d4.4 alone does not switch the headers. device_kernel_headers is generated from the 5.10 kernel, and openmax then fails to build. Building them against hardware/samsung_slsi-linaro/exynos/kernel-4.4-headers would need a build-level change.\n3. Blob patch, https://review.lineageos.org/514862: only the 27 inline offsets in libexynoscamera and libexynoscamera3 change, with an unmodified 5.10 kernel UAPI and an 8-plane libhwjpeg. Rear photo, front photo and 1080p video recording all work on a full build.\n\nMy question: given that device_kernel_headers comes from the kernel, is there a concrete way you would accept to build the Exynos HAL libs against the 4.4 header set? If not, I would like to go with 514862 and abandon this change together with 514284 and 514482.",
+      "parentUuid": "8340e7be_a2e49052",
+      "revId": "538c21985fe79773f20a497f89e76249feb5274b",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ]
 }
