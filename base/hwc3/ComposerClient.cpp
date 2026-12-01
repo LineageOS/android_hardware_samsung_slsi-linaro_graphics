@@ -221,6 +221,12 @@ ndk::ScopedAStatus ComposerClient::getDisplayIdentificationData(int64_t display,
     return TO_BINDER_STATUS(err);
 }
 
+ndk::ScopedAStatus ComposerClient::getDisplayKnownVsyncSample(int64_t display, VsyncSample* /*vsyncSample*/) {
+    DEBUG_DISPLAY_FUNC(display);
+    LOG(ERROR) << "not implemented";
+    return TO_BINDER_STATUS(EX_UNSUPPORTED);
+}
+
 ndk::ScopedAStatus ComposerClient::getDisplayName(int64_t display, std::string* name) {
     DEBUG_DISPLAY_FUNC(display);
     auto err = mHal->getDisplayName(display, name);

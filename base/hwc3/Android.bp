@@ -60,7 +60,7 @@ cc_binary {
 
     shared_libs: [
         "android.hardware.graphics.allocator@2.0",
-        "android.hardware.graphics.composer3-V4-ndk",
+        "android.hardware.graphics.composer3-V5-ndk",
         "android.hardware.graphics.composer@2.1-resources",
         "android.hardware.graphics.composer@2.2-resources",
         "android.hardware.graphics.composer@2.4",
@@ -82,7 +82,7 @@ cc_binary {
     ],
 
     header_libs: [
-        "android.hardware.graphics.composer3-command-buffer",
+        "android.hardware.graphics.composer3-command-buffer-V5",
         "libhdrinterface_header",
     ] + select(soong_config_variable("exynos_hwc", "uses_display_color_interface"), {
         true: ["libdisplaycolor_interface"],

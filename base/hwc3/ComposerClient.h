@@ -144,6 +144,7 @@ public:
                                             const drm::HdcpLevels& levels) override;
     ndk::ScopedAStatus getLuts(int64_t display, const std::vector<Buffer>&,
                                std::vector<Luts>*) override;
+    ndk::ScopedAStatus getDisplayKnownVsyncSample(int64_t display, VsyncSample*) override;
 
 protected:
     ::ndk::SpAIBinder createBinder() override;
