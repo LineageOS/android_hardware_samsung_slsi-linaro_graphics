@@ -24,6 +24,7 @@
 #include <thread>
 #include <atomic>
 #include <log/log.h>
+#include <functional>
 
 class OneShotTimer {
   public:

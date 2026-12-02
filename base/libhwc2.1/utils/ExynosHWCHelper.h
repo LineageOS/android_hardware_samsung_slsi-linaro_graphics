@@ -25,6 +25,7 @@
 #include "exynos_sync.h"
 #include "ExynosHWCFormat.h"
 #include "ExynosHWCTypes.h"
+#include <functional>
 
 using namespace android;
 
