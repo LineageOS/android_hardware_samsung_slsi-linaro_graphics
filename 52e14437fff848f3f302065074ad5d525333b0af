@@ -16,6 +16,23 @@
       "message": "https://review.lineageos.org/c/LineageOS/android_hardware_samsung_slsi-linaro_graphics/+/467698\nhttps://review.lineageos.org/c/LineageOS/android_hardware_samsung_slsi-linaro_graphics/+/467699\nhttps://github.com/LineageOS/charter/blob/main/ai-coding-assistants.md",
       "revId": "52e14437fff848f3f302065074ad5d525333b0af",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "281acc1f_4efe309a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 24387
+      },
+      "writtenOn": "2026-12-04T08:53:20Z",
+      "side": 1,
+      "message": "Please use the original chain https://review.lineageos.org/c/LineageOS/android_hardware_samsung_slsi-linaro_graphics/+/493627",
+      "revId": "52e14437fff848f3f302065074ad5d525333b0af",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ]
 }
