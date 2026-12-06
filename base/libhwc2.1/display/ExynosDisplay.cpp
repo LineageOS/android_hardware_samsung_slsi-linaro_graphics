@@ -3098,6 +3098,14 @@ int32_t ExynosDisplay::setColorTransform(
         // invalid hint setting for use client composition
         mColorTransformHint = -EINVAL;
         setGeometryChanged(GEOMETRY_DISPLAY_COLOR_TRANSFORM_CHANGED, geometryFlag);
+        /*
+         * Falling back to client composition is the expected way to handle
+         * an unsupported transform, it is not an error. Reporting one makes
+         * the HWC3 client fail the whole display command, including the
+         * validate, so it never learns that layers moved to client
+         * composition and never provides a client target.
+         */
+        return HWC2_ERROR_NONE;
     }
     return ret;
 #else
