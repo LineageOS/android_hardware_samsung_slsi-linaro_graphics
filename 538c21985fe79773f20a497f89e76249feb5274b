@@ -178,6 +178,24 @@
       "parentUuid": "8340e7be_a2e49052",
       "revId": "538c21985fe79773f20a497f89e76249feb5274b",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "144ff757_16c6cc2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 38440
+      },
+      "writtenOn": "2026-12-10T20:52:07Z",
+      "side": 1,
+      "message": "Following up on my measurements above: npjohnson also agreed on Discord that the blob patch is the right direction, and it was ExtremeXT\u0027s original suggestion. Since the 17-plane kernel gives a black preview and the 4.4 header route doesn\u0027t build OpenMAX, I\u0027m going ahead with 514862 and abandoning this change together with 514284 and 514482. Reviews on 514862 are welcome.",
+      "parentUuid": "0ee8bd54_601403ef",
+      "revId": "538c21985fe79773f20a497f89e76249feb5274b",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ]
 }
