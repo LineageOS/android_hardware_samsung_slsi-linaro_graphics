@@ -545,6 +545,8 @@ class ExynosMPP {
 
     bool mAllocOutBufFlag;
     bool mFreeOutBufFlag;
+    /* Keep the RGB output buffers while the MPP is idle */
+    bool mKeepRgbOutBufFlag;
     bool mHWBusyFlag;
     /* For reuse previous frame */
     ExynosMPPFrameInfo mPrevFrameInfo;

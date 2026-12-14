@@ -25,6 +25,9 @@ ExynosMPPModule::ExynosMPPModule(uint32_t physicalType, uint32_t logicalType, co
 {
     if (mPhysicalType == MPP_MSC && mMaxSrcLayerNum > 1)
         mNeedSolidColorLayer = false;
+
+    if (mLogicalType == MPP_LOGICAL_MSC)
+        mKeepRgbOutBufFlag = true;
 }
 
 ExynosMPPModule::~ExynosMPPModule()
