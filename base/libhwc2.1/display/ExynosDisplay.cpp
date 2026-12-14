@@ -993,6 +993,10 @@ int ExynosDisplay::doExynosComposition() {
         if ((ret = mExynosCompositionInfo.mM2mMPP->doPostProcessing(mExynosCompositionInfo.mSrcImg,
                                                                     mExynosCompositionInfo.mDstImg)) != NO_ERROR) {
             DISPLAY_LOGE("exynosComposition doPostProcessing fail ret(%d)", ret);
+            for (int32_t i = mExynosCompositionInfo.mFirstIndex; i >= 0 && i <= mExynosCompositionInfo.mLastIndex; i++) {
+                if (mLayers[i]->mSrcImg.acquireFenceFd < 0)
+                    mLayers[i]->mAcquireFence = -1;
+            }
             return ret;
         }
 
@@ -3974,6 +3978,8 @@ int32_t ExynosDisplay::startPostProcessing() {
                              __func__, i, ret);
                 errString.appendFormat("%s:: doPostProcessing() failed, layer(%zu), ret(%d)\n",
                                        __func__, i, ret);
+                if (mLayers[i]->mSrcImg.acquireFenceFd < 0)
+                    mLayers[i]->mAcquireFence = -1;
                 return handle_err();
             } else {
                 /* This should be closed by lib for each resource */

@@ -1302,8 +1302,10 @@ int32_t ExynosMPP::setupLayer(exynos_mpp_img_info *srcImgInfo, struct exynos_ima
     if (src.layerFlags & EXYNOS_HWC_DIM_LAYER) {
         srcImgInfo->mppLayer->setImageBuffer(src.color.a, src.color.r, src.color.g, src.color.b, 0);
     } else {
-        srcImgInfo->mppLayer->setImageBuffer(bufFds, bufLength, bufferNum,
-                                             srcImgInfo->acrylicAcquireFenceFd, attribute);
+        /* The acrylic layer owns the fence from here on, even if execute() fails */
+        if (srcImgInfo->mppLayer->setImageBuffer(bufFds, bufLength, bufferNum,
+                                                 srcImgInfo->acrylicAcquireFenceFd, attribute))
+            src.acquireFenceFd = -1;
     }
 
     if (mMaxSrcLayerNum > 1) {
