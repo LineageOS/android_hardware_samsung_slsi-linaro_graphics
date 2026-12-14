@@ -113,6 +113,7 @@ ExynosMPP::ExynosMPP(uint32_t physicalType, uint32_t logicalType, const char *na
       mUsedCapacity(0),
       mAllocOutBufFlag(true),
       mFreeOutBufFlag(true),
+      mKeepRgbOutBufFlag(false),
       mHWBusyFlag(false),
       mWasUsedPrevFrame(false),
       mCurrentDstBuf(0),
@@ -1123,7 +1124,8 @@ bool ExynosMPP::needDstBufRealloc(struct exynos_image &dst, uint32_t index) {
                    (formatToBpp(gmeta.format) < dst.exynosFormat.bpp()) ||
                    ((gmeta.stride * gmeta.vstride) < (int)(getAlignedDstFullWidth(dst) * dst.fullHeight)) ||
                    ((!isFormatSBWC(gmeta.format)) && dst.exynosFormat.isSBWC()) ||
-                   (mDstImgs[index].bufferType != getBufferType(dst.usageFlags));
+                   (mDstImgs[index].bufferType != getBufferType(dst.usageFlags)) ||
+                   (mKeepRgbOutBufFlag && isFormatRgb(gmeta.format) && !dst.exynosFormat.isRgb());
 
     MPP_LOGD(eDebugMPP | eDebugBuf, "realloc: %d--------", realloc);
     return realloc;
@@ -1944,7 +1946,12 @@ int32_t ExynosMPP::requestHWStateChange(uint32_t state) {
                 freeDstBuf.acrylicAcquireFenceFd = -1;
                 freeDstBuf.acrylicReleaseFenceFd = -1;
 
-                if (mFreeOutBufFlag == true) {
+                bool keepBuf = mKeepRgbOutBufFlag && mAllocOutBufFlag &&
+                               freeDstBuf.bufferHandle != NULL &&
+                               freeDstBuf.bufferType == MPP_BUFFER_NORMAL &&
+                               isFormatRgb(ExynosGraphicBufferMeta::get_format(freeDstBuf.bufferHandle));
+
+                if (mFreeOutBufFlag == true && !keepBuf) {
                     MPP_LOGD(eDebugMPP | eDebugBuf, "free outbuf[%d] %p",
                              i, freeDstBuf.bufferHandle);
                     if (freeDstBuf.bufferHandle != NULL && mAllocOutBufFlag) {
