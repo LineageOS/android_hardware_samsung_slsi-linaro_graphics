@@ -1741,7 +1741,7 @@ int32_t ExynosMPP::doPostProcessing(struct exynos_image &src, struct exynos_imag
                 allocFormat = DEFAULT_MPP_DST_FORMAT;
 
             uint32_t bufAlign = GET_M2M_DST_ALIGN(allocFormat);
-            ret = allocOutBuf(pixel_align(mAssignedDisplayInfo.xres, bufAlign),
+            ret = allocOutBuf(pixel_align(mAssignedDisplayInfo.xres, getDstStrideAlignment(allocFormat)),
                               pixel_align(mAssignedDisplayInfo.yres, bufAlign),
                               allocFormat, dst.usageFlags, mCurrentDstBuf);
         }
@@ -1821,7 +1821,7 @@ int32_t ExynosMPP::getDstImageInfo(exynos_image *img) {
         return -EFAULT;
     } else {
         img->bufferHandle = mDstImgs[mCurrentDstBuf].bufferHandle;
-        img->fullWidth = pixel_align(mAssignedDisplayInfo.xres, GET_M2M_DST_ALIGN(mDstImgs[mCurrentDstBuf].format.halFormat()));
+        img->fullWidth = pixel_align(mAssignedDisplayInfo.xres, getDstStrideAlignment(mDstImgs[mCurrentDstBuf].format.halFormat()));
         img->fullHeight = pixel_align(mAssignedDisplayInfo.yres, GET_M2M_DST_ALIGN(mDstImgs[mCurrentDstBuf].format.halFormat()));
         if (mMaxSrcLayerNum > 1) {
             if (mAssignedSources.size() == 1) {
