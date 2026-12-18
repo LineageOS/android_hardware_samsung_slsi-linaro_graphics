@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff92aae0_7256fe5b",
+        "filename": "base/libhwc2.1/display/ExynosDisplayFbInterface.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 35850
+      },
+      "writtenOn": "2026-12-18T01:29:27Z",
+      "side": 1,
+      "message": "Variable decorations should be at the top of the section where it\u0027s used, see line 97.",
+      "revId": "60a3c4fda6b6717fa599784e09f0200768c1f877",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}
