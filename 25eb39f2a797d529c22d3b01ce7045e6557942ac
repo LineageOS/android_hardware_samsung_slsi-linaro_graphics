@@ -70,6 +70,24 @@
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1605de05_025726da",
+        "filename": "base/libhwc2.1/display/ExynosDisplayFbInterface.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 38478
+      },
+      "writtenOn": "2026-12-18T01:47:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b75b4eaa_65e8a498",
+      "revId": "25eb39f2a797d529c22d3b01ce7045e6557942ac",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e374815b_b5563c35",
@@ -83,6 +101,24 @@
       "writtenOn": "2026-12-18T01:19:53Z",
       "side": 1,
       "message": "Having a fallback is useless because the function you\u0027re calling already handles this.\nhttps://github.com/LineageOS/android_hardware_samsung_slsi-linaro_graphics/blob/a1ee6257851a90ff824d894fc0fb43a11d4464ab/base/libhwc2.1/display/ExynosDisplayFbInterface.cpp#L252",
+      "revId": "25eb39f2a797d529c22d3b01ce7045e6557942ac",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3858811_06619f3d",
+        "filename": "base/libhwc2.1/display/ExynosDisplayFbInterface.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 38478
+      },
+      "writtenOn": "2026-12-18T01:47:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e374815b_b5563c35",
       "revId": "25eb39f2a797d529c22d3b01ce7045e6557942ac",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
