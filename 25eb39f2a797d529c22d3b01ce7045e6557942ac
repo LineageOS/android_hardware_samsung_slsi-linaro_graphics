@@ -33,6 +33,40 @@
       "message": "Well that\u0027s.. unique, first time I\u0027ve ever seen 55Hz.\n\nAlso please read https://wiki.lineageos.org/submission_expectations#1-communication",
       "revId": "25eb39f2a797d529c22d3b01ce7045e6557942ac",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b75b4eaa_65e8a498",
+        "filename": "base/libhwc2.1/display/ExynosDisplayFbInterface.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 35850
+      },
+      "writtenOn": "2026-12-18T01:19:53Z",
+      "side": 1,
+      "message": "Why is this necessary? setVsyncFD is called in ExynosPrimaryDisplayFbInterface::init already which runs before getDisplayConfigs.",
+      "revId": "25eb39f2a797d529c22d3b01ce7045e6557942ac",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e374815b_b5563c35",
+        "filename": "base/libhwc2.1/display/ExynosDisplayFbInterface.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 35850
+      },
+      "writtenOn": "2026-12-18T01:19:53Z",
+      "side": 1,
+      "message": "Having a fallback is useless because the function you\u0027re calling already handles this.\nhttps://github.com/LineageOS/android_hardware_samsung_slsi-linaro_graphics/blob/a1ee6257851a90ff824d894fc0fb43a11d4464ab/base/libhwc2.1/display/ExynosDisplayFbInterface.cpp#L252",
+      "revId": "25eb39f2a797d529c22d3b01ce7045e6557942ac",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ]
 }
