@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d6c64a13_25aa34a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 38478
+      },
+      "writtenOn": "2026-12-18T01:20:52Z",
+      "side": 1,
+      "message": "Haha, it’s 55Hz by default on the stock firmware—it caught me off guard the first time, too.\n\nWhen the first custom ROMs with 60Hz support started appearing, I thought it was pretty cool. But by the time I got to Android 17, I started noticing a lot of stuttering. I looked into the cause and realized it was the forced 60Hz refresh rate. I ran some tests, switching back to 55Hz (the stock setting), and the performance improved significantly. I did use AI to help draft this, but for the record, I’ve been a dev since the Stone Age, LOL! If my response sounds a bit like \"AI slop,\" I apologize—I use Google Translate to reply, as English isn’t my native language.",
+      "parentUuid": "af15e61d_f8ecdf4b",
+      "revId": "25eb39f2a797d529c22d3b01ce7045e6557942ac",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b75b4eaa_65e8a498",
         "filename": "base/libhwc2.1/display/ExynosDisplayFbInterface.cpp",
         "patchSetId": 1
