@@ -98,7 +98,9 @@ int32_t ExynosDisplayFbInterface::getDisplayConfigs(uint32_t *outNumConfigs,
         if (ioctl(mDisplayFd, FBIOGET_VSCREENINFO, &info) != -1) {
             displayConfigs.clear();
             displayConfigs_t configs;
-            configs.vsyncPeriod = 1000000000 / 60;
+            hwc2_vsync_period_t vsyncPeriod;
+            getDisplayVsyncPeriod(&vsyncPeriod);
+            configs.vsyncPeriod = vsyncPeriod;
             configs.width = info.xres;
             configs.height = info.yres;
             configs.Xdpi = 1000 * (info.xres * 25.4f) / info.width;
