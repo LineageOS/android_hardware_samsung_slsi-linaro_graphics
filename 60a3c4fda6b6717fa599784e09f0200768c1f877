@@ -34,6 +34,24 @@
       "parentUuid": "ff92aae0_7256fe5b",
       "revId": "60a3c4fda6b6717fa599784e09f0200768c1f877",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6818e829_bc150de6",
+        "filename": "base/libhwc2.1/display/ExynosDisplayFbInterface.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 38478
+      },
+      "writtenOn": "2026-12-18T01:53:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "def8bb43_8ba1e4c9",
+      "revId": "60a3c4fda6b6717fa599784e09f0200768c1f877",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ]
 }
