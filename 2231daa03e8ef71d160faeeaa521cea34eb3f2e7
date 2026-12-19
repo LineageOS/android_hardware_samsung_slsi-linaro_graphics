@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f335a4ce_72d3c21e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 38478
+      },
+      "writtenOn": "2026-12-19T03:29:28Z",
+      "side": 1,
+      "message": "In PS3 I removed the 2 redundant items you asked for and moved the declaration to the top, as requested. With that, it was left without a value. Before testing PS4, I saw in the code that it had no initial value. The PS5 test build showed no problems.\n\nWhen the read fails with -1, getDisplayVsyncPeriod() writes nothing, and in PS4 the variable was left with garbage.\n\nSo PS5 only restores the initial value. The rest of what was requested before stays: no setVsyncFd() and the declaration at the top.\n\nTest: kane, 55 Hz, no vsync errors in logcat. The -1 path does not run on kane.",
+      "revId": "2231daa03e8ef71d160faeeaa521cea34eb3f2e7",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}
