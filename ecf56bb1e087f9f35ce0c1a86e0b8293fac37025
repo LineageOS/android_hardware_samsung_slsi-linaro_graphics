@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb246039_4e185250",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 35850
+      },
+      "writtenOn": "2026-12-20T13:25:30Z",
+      "side": 1,
+      "message": "This looks like a dirty hack rather than a proper fix.",
+      "revId": "ecf56bb1e087f9f35ce0c1a86e0b8293fac37025",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}
