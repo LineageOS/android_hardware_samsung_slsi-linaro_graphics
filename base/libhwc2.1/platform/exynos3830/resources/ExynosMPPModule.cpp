@@ -92,3 +92,12 @@ int64_t ExynosMPPModule::isSupported(DisplayInfo &display, struct exynos_image &
 
     return NO_ERROR;
 }
+
+bool ExynosMPPModule::needPreAllocation(uint32_t displayMode)
+{
+    if ((mLogicalType == MPP_LOGICAL_MSC) &&
+        (mPreAssignDisplayList[displayMode] == HWC_DISPLAY_PRIMARY_BIT))
+        return true;
+
+    return ExynosMPP::needPreAllocation(displayMode);
+}
