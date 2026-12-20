@@ -16,6 +16,24 @@
       "message": "This looks like a dirty hack rather than a proper fix.",
       "revId": "ecf56bb1e087f9f35ce0c1a86e0b8293fac37025",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96f6223c_fb3cc5aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 39042
+      },
+      "writtenOn": "2026-12-20T19:03:49Z",
+      "side": 1,
+      "message": "reworked patch to use existing paths instead of adding new flag / hack to exynosMPP and fixed multi-plane YUV/DRM handling in the path. so primary MSC can use it with no risk, you were right i had to realize it\u0027s not a proper fix before creating gerrit",
+      "parentUuid": "fb246039_4e185250",
+      "revId": "ecf56bb1e087f9f35ce0c1a86e0b8293fac37025",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ]
 }
