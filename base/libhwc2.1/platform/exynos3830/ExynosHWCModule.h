@@ -25,6 +25,7 @@
 
 #define VSYNC_DEV_PREFIX "/sys/devices/platform/"
 #define PSR_DEV_NAME  "13060000.decon_f/psr_info"
+#define USE_DPU_SET_CONFIG
 #define DP_LINK_NAME	"10ab0000.displayport"
 #define DP_UEVENT_NAME	"change@/devices/platform/%s/extcon/extcon0"
 #define DP_CABLE_STATE_NAME "/sys/devices/platform/%s/extcon/extcon0/cable.%d/state"
