@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49474c25_3d52b3ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 38969
+      },
+      "writtenOn": "2026-12-21T15:40:38Z",
+      "side": 1,
+      "message": "Shouldn\u0027t affect A21s due to single refresh rate, but I\u0027m still giving you a heads up",
+      "revId": "70287704f00e35c63d24b353f6e25d01c2401e35",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}
