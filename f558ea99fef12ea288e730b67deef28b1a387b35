@@ -16,6 +16,23 @@
       "message": "Verified on a25x against kernel 6.6.127",
       "revId": "f558ea99fef12ea288e730b67deef28b1a387b35",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66ae9300_a2596300",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 35850
+      },
+      "writtenOn": "2026-12-25T23:52:39Z",
+      "side": 1,
+      "message": "Works on s5e9925.",
+      "revId": "f558ea99fef12ea288e730b67deef28b1a387b35",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ]
 }
